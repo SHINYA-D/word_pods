@@ -10,6 +10,12 @@
   <img src="docs/images/app_screen.png" alt="WordPods アプリ画面" width="800">
 </p>
 
+## システム構成図
+
+<p align="center">
+  <img src="docs/images/systems_architect.png" alt="WordPods システム構成図" width="800">
+</p>
+
 ## 設計思想
 
 ### アーキテクチャ選定
