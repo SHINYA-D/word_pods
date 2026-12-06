@@ -5,9 +5,9 @@
 テスト結果の履歴も記録されるため、苦手な単語を重点的に復習することができます。
 
 <p align="center">
-  <em>📱 アプリのスクリーンショット（ログイン・単語一覧・テスト・設定）</em>
+  <em>📱 アプリのスクリーンショット（ログイン・ホーム・テスト・結果・設定）</em>
   <br>
-  <img src="docs/images/readme_top_wordpods.png" alt="WordPods アプリ画面" width="800">
+  <img src="docs/images/app_screen.png" alt="WordPods アプリ画面" width="800">
 </p>
 
 ## 設計思想
@@ -17,12 +17,6 @@
 UseCase レイヤーを設けることで、ビジネスロジックの独立性を担保し、将来的な機能拡張やテストの容易さを確保しています。
 実務ではプロジェクトの規模と要件に応じて最適なアーキテクチャを選定します。
 
-### アーキテクチャ
-
-<p align="center">
-  <img src="docs/images/architecture.png" alt="アーキテクチャ図" width="800">
-</p>
-
 #### 各レイヤーの責務
 | レイヤー | 責務 | 主な構成要素 |
 |---------|------|------------|
@@ -30,13 +24,6 @@ UseCase レイヤーを設けることで、ビジネスロジックの独立性
 | application | ユースケースの実行 | UseCase クラス |
 | domain | ビジネスロジック・ルールの定義 | Entity / Repository（interface） |
 | infrastructure | 外部サービスとの通信・データ変換 | RepositoryImpl / DataSource（Firebase・SQLiteローカルDB）/ 同期サービス |
-
-#### 依存関係ルール
-- `domain` 層は他のどの層にも依存しない
-- `application` 層は `domain` 層のみに依存する
-- `presentation` 層は `application` / `domain` 層に依存する
-- `infrastructure` 層は `domain` 層（インターフェース / エンティティ）に依存する
-- 依存性の注入（DI）は Riverpod で管理する（`core/di/` 配下の Provider 経由）
 
 ### 技術選定：Riverpod + Freezed
 - **Riverpod**：グローバルな状態管理の柔軟性と、DI（依存性注入）によるテスタビリティの向上
@@ -82,13 +69,6 @@ SQLite（sqflite）をローカルキャッシュとして導入し、UI層は�
 | バージョン管理 | FVM |
 | テスト | Widget Test / Unit Test（手書き Fake・Mock Repository, sqflite_common_ffi） |
 | テスト自動生成 | Claude Code（Skill / サブエージェント / Hooks）+ Python ハーネス（openpyxl で Excel 項目書を生成） |
-
-## 開発背景
-Flutter での設計力・実装力・インフラ構築力を証明する目的で開発しました。
-
-- 要件定義〜CI/CD 構築まで一人で対応
-- 製造期間：2026/3/22〜3/24（3日間）
-- テスト・CI/CD 構築：2026/3/29（1日）
 
 ## コミットルール
 
@@ -146,9 +126,6 @@ Excel 生成には `pip install -r scripts/requirements.txt`（openpyxl）が必
 コーディングに関するルールや設計方針は以下を参照してください。
 
 [docs/high_level_design/requirements.md](docs/high_level_design/requirements.md)
-
-なお、上記要件定義書には「オンライン必須・ローカルキャッシュ不採用」という記載がありますが、これは作成時点の古い記述です。
-現在はオフライン同期対応へ移行中のため、最新の方針は [docs/high_level_design/online_offline.md](docs/high_level_design/online_offline.md) を参照してください。
 
 画面・機能ごとの振る舞い仕様書（詳細設計書）は `docs/detailed_design/` にあり、テストの期待値の根拠になります（例: [サンプル画面](docs/detailed_design/presentation/sample/sample_page.md)）。
 
