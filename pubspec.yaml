@@ -44,7 +44,7 @@ dependencies:
   sqflite: ^2.4.6
   path: ^1.9.1
   connectivity_plus: ^7.3.2
-  uuid: ^4.6.0
+  uuid: ^4.7.0
 
   # スプラッシュ画面
   flutter_native_splash: ^2.4.8
@@ -70,7 +70,7 @@ dev_dependencies:
 
   # テスト
   mockito: ^5.8.1
-  sqflite_common_ffi: ^2.4.7
+  sqflite_common_ffi: ^2.4.8
   fake_cloud_firestore: ^4.4.0
 
 # sqlite3 パッケージは、SQLite 本体を GitHub の Releases からダウンロードする。
