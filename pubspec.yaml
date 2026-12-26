@@ -14,7 +14,7 @@ dependencies:
   cupertino_icons: ^2.0.0
 
   # 画面遷移
-  go_router: ^18.1.4
+  go_router: ^18.2.1
 
   # 状態管理
   flutter_riverpod: ^3.5.0
@@ -41,10 +41,10 @@ dependencies:
   intl: ^0.20.3
 
   # ローカルDB・ネットワーク監視
-  sqflite: ^2.4.6
+  sqflite: ^2.4.8
   path: ^1.9.1
   connectivity_plus: ^7.3.2
-  uuid: ^4.6.0
+  uuid: ^4.7.0
 
   # スプラッシュ画面
   flutter_native_splash: ^2.4.8
@@ -59,18 +59,18 @@ dev_dependencies:
     sdk: flutter
 
   # コード生成
-  build_runner: ^2.16.2
+  build_runner: ^2.17.2
   freezed: ^4.0.3
   riverpod_generator: ^4.0.9
   json_serializable: ^6.15.2
-  go_router_builder: ^4.5.3
+  go_router_builder: ^4.5.5
 
   # フォーマット
   flutter_lints: ^6.0.0
 
   # テスト
   mockito: ^5.8.1
-  sqflite_common_ffi: ^2.4.7
+  sqflite_common_ffi: ^2.4.8
   fake_cloud_firestore: ^4.4.0
 
 # sqlite3 パッケージは、SQLite 本体を GitHub の Releases からダウンロードする。
